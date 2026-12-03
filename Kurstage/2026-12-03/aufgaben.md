@@ -27,6 +27,10 @@ private static void Main(string[] args)
 
 # Aufgabe 2
 
+Wie Aufgabe 1, aber die Methode gibt ein (benanntes) Tupel aus Name und Telefonnummer zurück.
+
+# Aufgabe 3
+
 Schreibe eine Methode `ZaehleWorte(woerter)`. Diese bekommt eine `List<string> woerter` übergeben und zählt nun, wie häufig jedes Wort, also jeder `string` in dieser Liste, vorkommt. Sie gibt dann ein Dictionary zurück, in dem zu jedem Wort die Häufigkeit zugeordnet ist:
 
 ```csharp
@@ -46,7 +50,3 @@ private static void Main(string[] args)
     // Orange: 1
 }
 ```
-
-## Zusatz:
-
-Kannst du die Aufgabe auch lösen ohne ein Dictionary zu verwenden? Z.B. Rückgabewert ist Liste aus Tupeln (Wort, Anzahl): `[("Apfel", 3), ("Banane", 2), ("Orange", 1)]`.
