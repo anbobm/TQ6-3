@@ -4,6 +4,10 @@ class Program
 {
     private static void Main(string[] args)
     {
+    }
+
+    public static void AufgabeDictionaries3()
+    {
         List<string> woerter = ["Apfel", "Banane", "Apfel", "Orange", "Banane", "Apfel"];
 
         Dictionary<string, int> ergebnis = ZaehleWorte(woerter);
@@ -17,7 +21,7 @@ class Program
         // Banane: 2
         // Orange: 1
     }
-
+    
     public static Dictionary<string, int> ZaehleWorte(List<string> woerter)
     {
         var result = new Dictionary<string, int>();
