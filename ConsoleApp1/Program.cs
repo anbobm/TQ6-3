@@ -2,8 +2,85 @@
 
 class Program
 {
-    static void Main(string[] args)
+    private static void Main(string[] args)
     {
+        List<string> woerter = ["Apfel", "Banane", "Apfel", "Orange", "Banane", "Apfel"];
+
+        Dictionary<string, int> ergebnis = ZaehleWorte(woerter);
+
+        foreach (var eintrag in ergebnis)
+        {
+            Console.WriteLine($"{eintrag.Key}: {eintrag.Value}");
+        }
+        // Ausgabe:
+        // Apfel: 3
+        // Banane: 2
+        // Orange: 1
+    }
+
+    public static Dictionary<string, int> ZaehleWorte(List<string> woerter)
+    {
+        var result = new Dictionary<string, int>();
+
+        foreach (var wort in woerter)
+        {
+            if (result.ContainsKey(wort))
+            {
+                result[wort] += 1;
+            }
+            else
+            {
+                result[wort] = 1;
+            }
+
+            // Alternative
+            // result[wort] = result.GetValueOrDefault(wort, 0) + 1;
+        }
+
+        return result;
+    }
+
+    public static void AufgabeDictionaries1()
+    {
+                var telefonbuch = new Dictionary<string, string>
+        {
+            { "Alice", "555-598123"},
+            { "Bob",   "555-934242"}
+        };
+        
+        Console.WriteLine(SucheTelefonnummer(telefonbuch, "Bob"));
+        //Ausgabe: 555-934242
+
+        Console.WriteLine(SucheTelefonnummer(telefonbuch, "Malory"));
+        //Ausgabe: Nicht gefunden
+    }
+
+    public static string SucheTelefonnummer(Dictionary<string, string> telefonbuch,
+        string name)
+    {
+        if (telefonbuch.ContainsKey(name))
+        {
+            return telefonbuch[name];
+        }
+        
+        return "Nicht gefunden";
+
+        // Alternative
+        // return telefonbuch.GetValueOrDefault(name, "Nicht gefunden");
+    }
+
+    public static (string Name, string Telefonnummer) SucheTelefonnummer2(Dictionary<string, string> telefonbuch,
+        string name)
+    {
+        if (telefonbuch.ContainsKey(name))
+        {
+            return (Name: name, Telefonnummer: telefonbuch[name]);
+        }
+        
+        return (Name: name, Telefonnummer: "Nicht gefunden");
+
+        // Alternative
+        // return telefonbuch.GetValueOrDefault(name, "Nicht gefunden");
     }
 
     static void AufgabeArrayMitZufallszahlen()
