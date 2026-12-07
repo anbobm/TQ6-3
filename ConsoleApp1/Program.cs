@@ -10,11 +10,11 @@ class Program
     {
         Tier tier1 = new Katze("Felix");
         Tier tier2 = new Hund("Bello", "Schäferhund");
-        Tier tier3 = new Tier("Foo");
+        // Tier tier3 = new Tier("Foo");
 
         MachTierGeräusch(tier1);
         MachTierGeräusch(tier2);
-        MachTierGeräusch(tier3);
+        // MachTierGeräusch(tier3);
     }
 
     public static void MachTierGeräusch(Tier tier)

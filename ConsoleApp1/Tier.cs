@@ -1,4 +1,4 @@
-public class Tier
+public abstract class Tier
 {
     public string Name { get; }
 
@@ -12,10 +12,7 @@ public class Tier
         Console.WriteLine($"Hallo, ich bin {Name}!");
     }
 
-    public virtual void LautGeben()
-    {
-        Console.WriteLine("Das Tier macht ein Geräusch.");
-    }
+    public abstract void LautGeben();
 }
 
 public class Hund : Tier
