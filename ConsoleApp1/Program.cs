@@ -4,6 +4,16 @@ class Program
 {
     private static void Main(string[] args)
     {
+        AufgabeKonstruktoren();
+    }
+
+    public static void AufgabeKonstruktoren()
+    {
+        var buch1 = new Buch("Das Parfüm");
+        var buch2 = new Buch("Das Parfüm", "Patrick Süskind");
+
+        Console.WriteLine(buch1.Autor);
+        Console.WriteLine(buch2.Autor);
     }
 
     public static void AufgabeDictionaries3()
