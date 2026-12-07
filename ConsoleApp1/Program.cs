@@ -4,7 +4,22 @@ class Program
 {
     private static void Main(string[] args)
     {
-        AufgabeKonstruktoren();
+    }
+
+    public static void PolymorphieBeispiel()
+    {
+        Tier tier1 = new Katze("Felix");
+        Tier tier2 = new Hund("Bello", "Schäferhund");
+        Tier tier3 = new Tier("Foo");
+
+        MachTierGeräusch(tier1);
+        MachTierGeräusch(tier2);
+        MachTierGeräusch(tier3);
+    }
+
+    public static void MachTierGeräusch(Tier tier)
+    {
+        tier.LautGeben();
     }
 
     public static void AufgabeKonstruktoren()
