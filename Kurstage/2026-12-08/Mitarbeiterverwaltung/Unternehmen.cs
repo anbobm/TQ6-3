@@ -21,34 +21,48 @@ public class Unternehmen
     {
         Console.WriteLine($"Mitarbeiter von {Firmenname}:");
 
+
         foreach (Mitarbeiter mitarbeiter in mitarbeiterListe)
         {
             mitarbeiter.InfoAusgeben();
         }
+
+        // // Alternative
+        // mitarbeiterListe.ForEach(mitarbeiter => mitarbeiter.InfoAusgeben());
 
         Console.WriteLine();
     }
 
     public Mitarbeiter MitarbeiterSuchen(int personalnummer)
     {
-        return mitarbeiterListe.FirstOrDefault(
-            m => m.Personalnummer == personalnummer);
+        foreach (var mitarbeiter in mitarbeiterListe)
+        {
+            if (mitarbeiter.Personalnummer == personalnummer)
+            {
+                return mitarbeiter;
+            }
+        }
+
+        return null;
+
+        // // Alternative
+        // return mitarbeiterListe
+        //     .FirstOrDefault(m => m.Personalnummer == personalnummer);
     }
 
     public void MitarbeiterEntfernen(int personalnummer)
     {
         Mitarbeiter mitarbeiter = MitarbeiterSuchen(personalnummer);
 
-        if (mitarbeiter != null)
-        {
-            mitarbeiterListe.Remove(mitarbeiter);
-            Console.WriteLine(
-                $"{mitarbeiter.Vorname} wurde entfernt.");
-        }
-        else
+        if (mitarbeiter == null)
         {
             Console.WriteLine("Mitarbeiter wurde nicht gefunden.");
+            return;
         }
+
+        mitarbeiterListe.Remove(mitarbeiter);
+        Console.WriteLine(
+            $"{mitarbeiter.Vorname} wurde entfernt.");
     }
 
     public void AlleArbeitenLassen()
