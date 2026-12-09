@@ -84,6 +84,9 @@ public class Unternehmen
             summe += mitarbeiter.Gehalt;
         }
 
+        // // Alternative
+        // summe = mitarbeiterListe.Sum(m => m.Gehalt);
+
         return summe;
     }
 
