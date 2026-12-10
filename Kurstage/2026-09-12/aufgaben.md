@@ -68,3 +68,42 @@ Teste die Methode mit folgenden Actions:
 1. Gibt den Namen und das Gehalt aus.
 2. Erhöht das Gehalt um 100 €.
 3. Setzt das Gehalt auf 0 €.
+
+# Aufgabe 7
+
+Schreibe eine Methode VerarbeiteListe, die:
+- eine Liste von Ganzzahlen entgegennimmt,
+- einen `Func<int, bool>` entgegennimmt, der entscheidet, welche Zahlen berücksichtigt werden,
+- einen `Action<int>` entgegennimmt, die mit jeder passenden Zahl ausgeführt wird.
+Die Methode soll alle Zahlen durchlaufen:
+1. Prüfe jede Zahl mit der übergebenen Func.
+2. Wenn das Ergebnis true ist, führe die Action aus.
+Beispielaufruf:
+List<int> zahlen = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+```csharp
+VerarbeiteListe(
+    zahlen,
+    x => x % 2 == 0,
+    x => Console.WriteLine(x)
+);
+```
+
+
+Ausgabe:
+```
+2
+4
+6
+8
+10
+```
+
+Zusatzaufgaben:
+- Gib nur Zahlen aus, die größer als 5 sind.
+- Gib nur Zahlen aus, die durch 3 teilbar sind.
+- Gib die Quadrate aller geraden Zahlen aus.
+
+# Aufgabe 8
+
+Erreiche das Gleiche wie in Aufgabe 7, allerdings ohne Methode `VerarbeiteListe()`, dafür mit der Nacheinanderausführung zweier Linq-Extensions.
