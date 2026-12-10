@@ -179,3 +179,77 @@ Bearbeite folgende Aufgaben:
 new { m.Name, m.Gehalt }
 ```
 5. Finde alle Mitarbeiter, deren Name mit A beginnt.
+
+# Aufgabe 12
+
+Es gibt die zwei Linq-Extensions:
+* `Any(Func<..., bool> predicate)` - wendet eine Bedingung auf jedes Element an um zu entscheiden ob es berücksichtigt werden soll, und gibt `true` zurück wenn mindestens ein Element berücksichtigt wurde
+* `All(Func<..., bool> predicate)` - wie `Any`, aber gibt nur `true` zurück wenn Bedingung für *alle* Elemente erfüllt
+
+
+Gegeben ist folgende Liste:
+
+```csharp
+List<int> temperaturen = [18, 21, 25, 19, 23, 27];
+```
+
+
+Verwende `Any` und `All`, um folgende Fragen zu beantworten:
+1. Gibt es mindestens eine Temperatur über 25 Grad?
+2. Sind alle Temperaturen mindestens 18 Grad?
+3. Gibt es eine Temperatur unter 20 Grad?
+4. Sind alle Temperaturen kleiner als 30 Grad?
+
+# Aufgabe 13
+
+Gegeben ist folgende Liste:
+```csharp
+List<string> produkte =
+[
+    "Tastatur",
+    "Maus",
+    "Monitor",
+    "Headset",
+    "Mikrofon"
+];
+```
+
+Verwende `FirstOrDefault`, um:
+1. Das erste Produkt zu finden, dessen Name mit `M` beginnt.
+2. Das erste Produkt zu finden, dessen Name länger als 7 Zeichen ist.
+3. Ein Produkt zu suchen, das "Drucker" heißt.
+Gib das Ergebnis aus.
+
+Frage: Was passiert, wenn `FirstOrDefault` kein passendes Element findet?
+Was passiert, wenn du stattdessen `First` verwendest?
+
+# Aufgabe 14
+
+Gegeben ist folgende Klasse und Liste:
+
+```csharp
+class Produkt
+{
+    public string Name { get; set; }
+    public double Preis { get; set; }
+}
+```
+
+```csharp
+List<Produkt> produkte =
+[
+    new Produkt { Name = "Tastatur", Preis = 49.99 },
+    new Produkt { Name = "Maus", Preis = 24.99 },
+    new Produkt { Name = "Monitor", Preis = 199.99 },
+    new Produkt { Name = "Headset", Preis = 59.99 },
+    new Produkt { Name = "Mikrofon", Preis = 89.99 }
+];
+```
+
+Verwende die Linq-Extensions `Average`, `Min`, `Max`, `Sum` um:
+1. Die Summe aller Preise zu berechnen.
+2. Den durchschnittlichen Preis zu berechnen.
+3. Den günstigsten Preis zu finden.
+4. Den teuersten Preis zu finden.
+
+Zusatz: Berechne den durchschnittlichen Preis aller Produkte, die mehr als 10 € kosten. Kombiniere dafür Where und Average.
