@@ -71,7 +71,7 @@ Teste die Methode mit folgenden Actions:
 
 # Aufgabe 7
 
-Schreibe eine Methode VerarbeiteListe, die:
+Schreibe eine Methode `VerarbeiteListe`, die:
 - eine Liste von Ganzzahlen entgegennimmt,
 - einen `Func<int, bool>` entgegennimmt, der entscheidet, welche Zahlen berücksichtigt werden,
 - einen `Action<int>` entgegennimmt, die mit jeder passenden Zahl ausgeführt wird.
@@ -79,9 +79,9 @@ Die Methode soll alle Zahlen durchlaufen:
 1. Prüfe jede Zahl mit der übergebenen Func.
 2. Wenn das Ergebnis true ist, führe die Action aus.
 Beispielaufruf:
+```csharp
 List<int> zahlen = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
-```csharp
 VerarbeiteListe(
     zahlen,
     x => x % 2 == 0,
@@ -107,3 +107,75 @@ Zusatzaufgaben:
 # Aufgabe 8
 
 Erreiche das Gleiche wie in Aufgabe 7, allerdings ohne Methode `VerarbeiteListe()`, dafür mit der Nacheinanderausführung zweier Linq-Extensions.
+
+
+# Aufgabe 9
+
+Gegeben ist die Liste:
+```csharp
+List<int> zahlen = [3, 8, 12, 5, 17, 20, 9, 14, 7, 22];
+```
+
+Verwende `Select`, um:
+1. Eine neue Sequenz zu erzeugen, in der jede Zahl verdoppelt wurde.
+2. Jede Zahl zu quadrieren.
+3. Von jeder Zahl 5 abzuziehen.
+4. Jede Zahl in einen String umzuwandeln, der beispielsweise "Zahl: 8" enthält.
+Hinweis: `Select` erwartet eine Funktion, die einen Wert entgegennimmt und einen neuen Wert zurückgibt.
+
+# Aufgabe 10
+
+Gegeben ist folgende Liste:
+
+```csharp
+List<string> namen =
+[
+    "Max",
+    "Alexander",
+    "Lisa",
+    "Christopher",
+    "Tom",
+    "Anna"
+];
+```
+
+Verwende `OrderBy`, um:
+1. Die Namen alphabetisch zu sortieren.
+2. Die Namen nach ihrer Länge zu sortieren.
+3. Die Namen nach ihrem letzten Buchstaben zu sortieren.
+Zusatz: Verwende `OrderByDescending`, um die Namen nach Länge absteigend zu sortieren.
+
+# Aufgabe 11
+
+Gegeben ist folgende Klasse:
+```csharp
+class Mitarbeiter
+{
+    public string Name { get; set; }
+    public int Alter { get; set; }
+    public double Gehalt { get; set; }
+}
+```
+
+
+Und folgende Liste:
+```csharp
+List<Mitarbeiter> mitarbeiter =
+[
+    new Mitarbeiter { Name = "Max", Alter = 25, Gehalt = 2800 },
+    new Mitarbeiter { Name = "Lisa", Alter = 32, Gehalt = 3500 },
+    new Mitarbeiter { Name = "Tom", Alter = 19, Gehalt = 2200 },
+    new Mitarbeiter { Name = "Anna", Alter = 45, Gehalt = 4200 },
+    new Mitarbeiter { Name = "Peter", Alter = 29, Gehalt = 3100 }
+];
+```
+
+Bearbeite folgende Aufgaben:
+1. Finde alle Mitarbeiter, die mindestens 30 Jahre alt sind.
+2. Finde alle Mitarbeiter, die mehr als 3000 € verdienen.
+3. Erzeuge eine Liste, die nur die Namen aller Mitarbeiter enthält.
+4. Erzeuge eine Liste mit den Namen und Gehältern aller Mitarbeiter. Verwende dafür anonyme Objekte:
+```csharp
+new { m.Name, m.Gehalt }
+```
+5. Finde alle Mitarbeiter, deren Name mit A beginnt.
