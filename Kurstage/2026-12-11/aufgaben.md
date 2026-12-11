@@ -7,8 +7,10 @@ Es soll folgende Methode enthalten:
 
 
 Erstelle anschließend zwei Klassen:
+
 - `Invoice` (Rechnung)
 - `Report` (Bericht)
+
 Beide Klassen sollen `IPrintable` implementieren.
 
 Die Methode `Print()` soll jeweils eine passende Nachricht in der Konsole ausgeben.
