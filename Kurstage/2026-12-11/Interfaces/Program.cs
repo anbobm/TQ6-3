@@ -2,27 +2,78 @@
 {
     private static void Main(string[] args)
     {
+        Aufgabe3();
     }
 
-    static void Beispiele()
+    static void Aufgabe3()
     {
-        ISwitchable switchable1 = new Television();
-        ISwitchable switchable2 = new Computer();
+        Eagle eagle = new Eagle();
+        Fish fish = new Fish();
+        Duck duck = new Duck();
 
-        switchable1.TurnOn();
-        switchable1.TurnOff();
+        eagle.Fly();
 
-        switchable2 = switchable1;
+        fish.Swim();
 
-        switchable2.TurnOn();
-        switchable2.TurnOff();
+        duck.Fly();
+        duck.Swim();
 
-        StartDevice(new Computer());
-        StartDevice(new Television());
+        MakeItFly(eagle);
+        MakeItFly(duck);
+        
+        // Kompilierfehler: Typ passt nicht, Fish implementiert IFlyable nicht
+        //MakeItFly(fish);
     }
 
-    static void StartDevice(ISwitchable device)
+    static void MakeItFly(IFlyable animal)
     {
-        device.TurnOn();
+        animal.Fly();
     }
+
+    static void Aufgabe2()
+    {
+        ProcessPayment(new CreditCard(), 49.99);
+        ProcessPayment(new PayPal(), 29.99);
+        ProcessPayment(new BankTransfer(), 99.99);
+    }
+
+    static void ProcessPayment(IPaymentMethod paymentMethod, double amount)
+    {
+        paymentMethod.Pay(amount);
+    }
+
+
+    private static void Aufgabe1()
+    {
+        Invoice invoice = new Invoice();
+        Report report = new Report();
+
+        invoice.Print();
+        report.Print();
+
+        IPrintable printable = report;
+        printable.Print();
+    }
+
+    // static void Beispiele()
+    // {
+    //     ISwitchable switchable1 = new Television();
+    //     ISwitchable switchable2 = new Computer();
+
+    //     switchable1.TurnOn();
+    //     switchable1.TurnOff();
+
+    //     switchable2 = switchable1;
+
+    //     switchable2.TurnOn();
+    //     switchable2.TurnOff();
+
+    //     StartDevice(new Computer());
+    //     StartDevice(new Television());
+    // }
+
+    // static void StartDevice(ISwitchable device)
+    // {
+    //     device.TurnOn();
+    // }
 }
