@@ -32,7 +32,7 @@ Schreibe anschließend eine Methode:
 ```csharp
 static void PrintSalary(IEmployee employee)
 {
-    // Name und berechnetes Gehalt ausgeben
+    // Berechnetes Gehalt ausgeben
 }
 ```
 
