@@ -37,7 +37,7 @@ Warum kommt ein Laufzeitfehler?
 
 Bearbeite die `database.db`, z.B. mit dem SQLite Browser, so dass sie eine entsprechende Tabelle Bücher enthält und füge ein paar Testdaten hinzu.
 
-Gib anschließend in deinem Hauptprogramm alle Bücher der Tabelle in einem Formatierten aus, z.B.
+Gib anschließend in deinem Hauptprogramm alle Bücher der Tabelle in einem formatierten String aus, z.B.
 
 ```text
 Buch: Id = 1, Titel = Das Parfüm, Autor = Patrick Süskind
