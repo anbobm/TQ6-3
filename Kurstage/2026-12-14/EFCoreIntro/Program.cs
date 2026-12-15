@@ -1,6 +1,41 @@
-﻿internal class Program
+﻿using Microsoft.EntityFrameworkCore;
+
+internal class Program
 {
     private static void Main(string[] args)
+    {
+    }
+
+    static void IncludeBeispiel1()
+    {
+        var db = new Db();
+
+        // Für Navigation Properties ist ein Include nötig,
+        // da im Hintergrund ein Join zu einer anderen Tabelle
+        // ausgeführt werden muss
+        var users = db.Users.Include(user => user.Gruppe).ToList();
+
+        var user1 = users.First();
+        Console.WriteLine($"{user1.Id} {user1.Name} {user1.Gruppe.Name}");
+    }
+
+    static void IncludeBeispiel2()
+    {
+        var db = new Db();
+
+        // Auch für Navigation Properties, die Collections von Entitäten
+        // in einer one to many relationship sind muss man explizit ein
+        // Include machen
+        var gruppe1 = db.Gruppen.Include(gruppe => gruppe.Users).First();
+        var userVonGruppe1 = gruppe1.Users;
+
+        foreach (var user in userVonGruppe1)
+        {
+            Console.WriteLine(user.Name);
+        }
+    }
+
+    static void EFCoreBeispiel1()
     {
         // Instanz von Db Kontext erzeugen für Datenbankzugriff
         // (hier Kurzversion die man so nicht verwenden würde)
@@ -29,5 +64,6 @@
         // Nutzer löschen
         db.Users.Remove(user1);
         db.SaveChanges();
+        
     }
 }
