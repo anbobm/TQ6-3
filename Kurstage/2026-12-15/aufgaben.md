@@ -17,3 +17,9 @@ Schreibe anschließend das Hauptprogramm so, dass nach dem Start alle Autorennam
 Dann soll der Benutzer eine Autor-Id eingeben können und es werden alle zu diesem Autor gehörigen Bücher ausgegeben.
 
 Tu dies in zwei Varianten: einmal unter Nutzung der Navigation Properties, und einmal ohne.
+
+# Aufgabe 2
+
+Stelle sicher, dass der Benutzer die Autoren alphabetisch sortiert angezeigt bekommt. Lade außerdem nur benötigte Inhalte aus der Datenbank, nicht alle Spalten.
+
+(Hint: [Aufgabe 11 (4)](https://github.com/anbobm/TQ6-3/blob/main/Kurstage/2026-12-09/aufgaben.md#aufgabe-11))
