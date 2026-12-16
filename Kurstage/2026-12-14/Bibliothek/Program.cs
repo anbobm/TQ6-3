@@ -1,6 +1,59 @@
-﻿internal class Program
+﻿using Microsoft.EntityFrameworkCore;
+
+internal class Program
 {
     private static void Main(string[] args)
+    {
+        ZeigeBücherFürAutorOhneNavProp();
+    }
+
+    static void ZeigeBücherFürAutorOhneNavProp()
+    {
+        var db = new Db();
+
+        var alleAutoren = db.Autoren.ToList();
+
+        foreach (var autor in alleAutoren)
+        {
+            Console.WriteLine($"{autor.Id}: {autor.Name}");
+        }
+
+        Console.WriteLine("Die Bücher welchen Autors möchtest du sehen? (Id eingeben)");
+
+        var autorId = Convert.ToInt32(Console.ReadLine());
+
+        var bücher = db.Bücher.Where(buch => buch.AutorId == autorId);
+
+        foreach (var buch in bücher)
+        {
+            Console.WriteLine(buch.Titel);
+        }
+    }
+
+    static void ZeigeBücherFürAutorMitNavProp()
+    {
+        var db = new Db();
+
+        var alleAutoren = db.Autoren.Include(autor => autor.Bücher).ToList();
+
+        foreach (var autor in alleAutoren)
+        {
+            Console.WriteLine($"{autor.Id}: {autor.Name}");
+        }
+
+        Console.WriteLine("Die Bücher welchen Autors möchtest du sehen? (Id eingeben)");
+
+        var autorId = Convert.ToInt32(Console.ReadLine());
+
+        var bücher = alleAutoren.First(autor => autor.Id == autorId).Bücher;
+
+        foreach (var buch in bücher)
+        {
+            Console.WriteLine(buch.Titel);
+        }
+    }
+
+    static void ZeigeAlleBücher()
     {
         // Instanz von Db Kontext erzeugen für Datenbankzugriff
         // (hier Kurzversion die man so nicht verwenden würde)
