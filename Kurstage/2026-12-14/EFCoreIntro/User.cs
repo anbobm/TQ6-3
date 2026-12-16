@@ -6,9 +6,7 @@ class User
 
     public string Email { get; set; }
 
-    public int GruppeId { get; set; }
-
-    public Gruppe Gruppe { get; set; }
+    public List<Gruppe> Gruppen { get; set; }
 }
 
 class Gruppe

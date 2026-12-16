@@ -4,6 +4,29 @@ internal class Program
 {
     private static void Main(string[] args)
     {
+        ManyToManyRelationshipBeispiel();
+    }
+
+    private static void ManyToManyRelationshipBeispiel()
+    {
+        var db = new Db();
+
+        var users = db.Users
+            .Select(user => new
+            {
+                user.Name,
+                Gruppen = user.Gruppen.Select(gruppe => new { gruppe.Name })
+            });
+        
+        foreach (var user in users)
+        {
+            Console.WriteLine(user.Name);
+
+            foreach (var gruppe in user.Gruppen)
+            {
+                Console.WriteLine($"    {gruppe.Name}");
+            }
+        }
     }
 
     static void IncludeBeispiel1()
@@ -13,10 +36,10 @@ internal class Program
         // Für Navigation Properties ist ein Include nötig,
         // da im Hintergrund ein Join zu einer anderen Tabelle
         // ausgeführt werden muss
-        var users = db.Users.Include(user => user.Gruppe).ToList();
+        var users = db.Users.Include(user => user.Gruppen).ToList();
 
-        var user1 = users.First();
-        Console.WriteLine($"{user1.Id} {user1.Name} {user1.Gruppe.Name}");
+        // var user1 = users.First();
+        // Console.WriteLine($"{user1.Id} {user1.Name} {user1.Gruppe.Name}");
     }
 
     static void IncludeBeispiel2()
