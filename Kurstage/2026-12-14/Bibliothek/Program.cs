@@ -11,7 +11,10 @@ internal class Program
     {
         var db = new Db();
 
-        var alleAutoren = db.Autoren.ToList();
+        var alleAutoren = db.Autoren
+            .Select(autor => new { autor.Id, autor.Name })
+            .OrderBy(autor => autor.Name)
+            .ToList();
 
         foreach (var autor in alleAutoren)
         {
@@ -22,7 +25,9 @@ internal class Program
 
         var autorId = Convert.ToInt32(Console.ReadLine());
 
-        var bücher = db.Bücher.Where(buch => buch.AutorId == autorId);
+        var bücher = db.Bücher
+            .Where(buch => buch.AutorId == autorId)
+            .Select(buch => new { buch.Titel });
 
         foreach (var buch in bücher)
         {
