@@ -6,6 +6,36 @@ internal class Program
     {
         var db = new Db();
 
+        Console.WriteLine("Nach Autor suchen:");
+        var suchString = Console.ReadLine();
+
+        var autoren = db.Autoren
+            .Select(autor => new
+            {
+                autor.Name,
+                AnzahlBücher = autor.Bücher.Count,
+                Bücher = autor.Bücher
+                    .Select(buch => new { buch.Titel })
+                    .ToList()
+            })
+            .Where(autor => autor.Name.Contains(suchString))
+            .ToList();
+        
+        foreach (var autor in autoren)
+        {
+            Console.WriteLine($"{autor.Name} (hat {autor.AnzahlBücher} Bücher geschrieben)");
+
+            foreach (var buch in autor.Bücher)
+            {
+                Console.WriteLine($"    {buch.Titel}");
+            }
+        }
+    }
+
+    private static void BücherUndAutoren()
+    {
+        var db = new Db();
+
         // // So geht auch, aber wir holen alles aus der Datenbank, auch
         // // Spalten, die uns gar nicht interessieren
         // var bücher = db.Bücher.Include(buch => buch.Autoren).ToList();
@@ -31,6 +61,8 @@ internal class Program
             }
         }
     }
+
+
 
     // static void ZeigeBücherFürAutorOhneNavProp()
     // {
