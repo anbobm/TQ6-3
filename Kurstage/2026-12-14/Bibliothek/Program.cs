@@ -4,36 +4,57 @@ internal class Program
 {
     private static void Main(string[] args)
     {
-        ZeigeBücherFürAutorOhneNavProp();
-    }
-
-    static void ZeigeBücherFürAutorOhneNavProp()
-    {
         var db = new Db();
 
-        var alleAutoren = db.Autoren
-            .Select(autor => new { autor.Id, autor.Name })
-            .OrderBy(autor => autor.Name)
-            .ToList();
-
-        foreach (var autor in alleAutoren)
-        {
-            Console.WriteLine($"{autor.Id}: {autor.Name}");
-        }
-
-        Console.WriteLine("Die Bücher welchen Autors möchtest du sehen? (Id eingeben)");
-
-        var autorId = Convert.ToInt32(Console.ReadLine());
-
         var bücher = db.Bücher
-            .Where(buch => buch.AutorId == autorId)
-            .Select(buch => new { buch.Titel });
+            .Select(buch => new
+            {
+                buch.Titel,
+                Autoren = buch.Autoren
+                    .Select(autor => new { autor.Name })
+                    .OrderBy(autor => autor.Name)
+                    .ToList()
+            })
+            .ToList();
 
         foreach (var buch in bücher)
         {
             Console.WriteLine(buch.Titel);
+
+            foreach (var autor in buch.Autoren)
+            {
+                Console.WriteLine($"    {autor.Name}");
+            }
         }
     }
+
+    // static void ZeigeBücherFürAutorOhneNavProp()
+    // {
+    //     var db = new Db();
+
+    //     var alleAutoren = db.Autoren
+    //         .Select(autor => new { autor.Id, autor.Name })
+    //         .OrderBy(autor => autor.Name)
+    //         .ToList();
+
+    //     foreach (var autor in alleAutoren)
+    //     {
+    //         Console.WriteLine($"{autor.Id}: {autor.Name}");
+    //     }
+
+    //     Console.WriteLine("Die Bücher welchen Autors möchtest du sehen? (Id eingeben)");
+
+    //     var autorId = Convert.ToInt32(Console.ReadLine());
+
+    //     var bücher = db.Bücher
+    //         .Where(buch => buch.AutorId == autorId)
+    //         .Select(buch => new { buch.Titel });
+
+    //     foreach (var buch in bücher)
+    //     {
+    //         Console.WriteLine(buch.Titel);
+    //     }
+    // }
 
     static void ZeigeBücherFürAutorMitNavProp()
     {
@@ -58,17 +79,17 @@ internal class Program
         }
     }
 
-    static void ZeigeAlleBücher()
-    {
-        // Instanz von Db Kontext erzeugen für Datenbankzugriff
-        // (hier Kurzversion die man so nicht verwenden würde)
-        var db = new Db();
+    // static void ZeigeAlleBücher()
+    // {
+    //     // Instanz von Db Kontext erzeugen für Datenbankzugriff
+    //     // (hier Kurzversion die man so nicht verwenden würde)
+    //     var db = new Db();
 
-        var alleBücher = db.Bücher.ToList();
+    //     var alleBücher = db.Bücher.ToList();
 
-        foreach (var buch in alleBücher)
-        {
-            Console.WriteLine($"Buch: Id = {buch.Id}, Titel = {buch.Titel}, Autor = {buch.Autor}");
-        }
-    }
+    //     foreach (var buch in alleBücher)
+    //     {
+    //         Console.WriteLine($"Buch: Id = {buch.Id}, Titel = {buch.Titel}, Autor = {buch.Autor}");
+    //     }
+    // }
 }
