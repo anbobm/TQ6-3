@@ -6,6 +6,10 @@ internal class Program
     {
         var db = new Db();
 
+        // // So geht auch, aber wir holen alles aus der Datenbank, auch
+        // // Spalten, die uns gar nicht interessieren
+        // var bücher = db.Bücher.Include(buch => buch.Autoren).ToList();
+
         var bücher = db.Bücher
             .Select(buch => new
             {
