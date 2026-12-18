@@ -4,6 +4,28 @@ internal class Program
 {
     private static void Main(string[] args)
     {
+        // Kontext und Bibliothek anlegen
+        var db = new Db();
+        var bibo = new Bibliothek(db);
+
+        // Welches Mitglied soll ausleihen?
+        bibo.MitgliederAnzeigen();
+        Console.WriteLine("Welches Mitglied (Id)?");
+        var mitgliedId = Convert.ToInt32(Console.ReadLine());
+        var mitglied = bibo.MitgliedSuchen(mitgliedId);
+
+        // Welches Exemplar soll ausgeliehen werden?
+        bibo.BücherUndExemplareAnzeigen();
+        Console.WriteLine($"\nWelches Exemplar (Id) soll {mitglied.Email} ausleihen?");
+        var exemplarId = Convert.ToInt32(Console.ReadLine());
+        var exemplar = bibo.ExemplarSuchen(exemplarId);
+
+        // Ausleihen (ohne Prüfung)
+        bibo.Ausleihen(mitglied, exemplar);
+    }
+
+    private static void NachAutorSuchen()
+    {
         var db = new Db();
 
         Console.WriteLine("Nach Autor suchen:");
@@ -30,6 +52,7 @@ internal class Program
                 Console.WriteLine($"    {buch.Titel}");
             }
         }
+        
     }
 
     private static void BücherUndAutoren()

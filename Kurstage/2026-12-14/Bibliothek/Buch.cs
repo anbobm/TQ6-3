@@ -5,4 +5,6 @@ class Buch
     public string Titel { get; set; }
 
     public List<Autor> Autoren { get; set; }
+
+    public List<Exemplar> Exemplare { get; set; }
 }
