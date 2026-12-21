@@ -9,12 +9,44 @@ class Bibliothek
         this.db = db;
     }
 
-    public void Ausleihen(Mitglied mitglied, Exemplar exemplar)
+    public bool Ausleihen(Mitglied mitglied, Exemplar exemplar)
     {
+        if (IstAusgeliehen(exemplar.Id))
+        {
+            return false;
+        }
+
         exemplar.AusgeliehenVon = mitglied;
         exemplar.AusgeliehenAm = DateTime.Now;
 
         db.SaveChanges();
+
+        return true;
+    }
+
+    public bool Zurückgeben(int id)
+    {
+        if (!IstAusgeliehen(id))
+        {
+            return false;
+        }
+
+        var exemplar = ExemplarSuchen(id);
+
+        exemplar.AusgeliehenVon = null;
+        exemplar.AusgeliehenAm = null;
+
+        db.SaveChanges();
+
+        return true;
+    }
+
+    public bool IstAusgeliehen(int id)
+    {
+        return db.Exemplare
+            .Where(exemplar => exemplar.Id == id)
+            .Select(exemplar => exemplar.AusgeliehenVon != null)
+            .First();
     }
 
     public Exemplar ExemplarSuchen(int id)

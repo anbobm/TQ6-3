@@ -2,12 +2,65 @@
 
 internal class Program
 {
+    static Bibliothek bibo;
+
     private static void Main(string[] args)
     {
         // Kontext und Bibliothek anlegen
         var db = new Db();
-        var bibo = new Bibliothek(db);
+        bibo = new Bibliothek(db);
 
+        var beenden = false;
+
+        while(!beenden)
+        {
+            Console.WriteLine("Möchtest du:");
+            Console.WriteLine("    [E]xemplare anzeigen");
+            Console.WriteLine("    [A]usleihen");
+            Console.WriteLine("    [Z]urückgeben");
+            Console.WriteLine("    [B]eenden");
+
+            var wunsch = Console.ReadLine();
+
+            switch (wunsch)
+            {
+                case "E":
+                case "e":
+                    ExemplareAnzeigen();
+                    break;
+                case "A":
+                case "a":
+                    Ausleihen();
+                    break;
+                case "Z":
+                case "z":
+                    Zurückgeben();
+                    break;
+                case "B":
+                case "b":
+                    beenden = true;
+                    break;
+            }
+        }
+    }
+
+    private static void Zurückgeben()
+    {
+        Console.WriteLine($"\nWelches Exemplar (Id) soll zurückgegeben werden?");
+        var exemplarId = Convert.ToInt32(Console.ReadLine());
+        
+        if (!bibo.Zurückgeben(exemplarId))
+        {
+            Console.WriteLine("Zurückgeben fehlgeschlagen");
+        }
+        else
+        {
+            Console.WriteLine("Zurückgeben erfolgreich");
+        }
+    }
+
+    private static void Ausleihen()
+    {
         // Welches Mitglied soll ausleihen?
         bibo.MitgliederAnzeigen();
         Console.WriteLine("Welches Mitglied (Id)?");
@@ -15,13 +68,24 @@ internal class Program
         var mitglied = bibo.MitgliedSuchen(mitgliedId);
 
         // Welches Exemplar soll ausgeliehen werden?
-        bibo.BücherUndExemplareAnzeigen();
         Console.WriteLine($"\nWelches Exemplar (Id) soll {mitglied.Email} ausleihen?");
         var exemplarId = Convert.ToInt32(Console.ReadLine());
         var exemplar = bibo.ExemplarSuchen(exemplarId);
 
-        // Ausleihen (ohne Prüfung)
-        bibo.Ausleihen(mitglied, exemplar);
+        // Ausleihen
+        if (bibo.Ausleihen(mitglied, exemplar))
+        {
+            Console.WriteLine("Exemplar erfolgreich ausgeliehen");
+        }
+        else
+        {
+            Console.WriteLine("Fehler: Exemplar ist bereits ausgeliehen.");
+        }
+    }
+
+    private static void ExemplareAnzeigen()
+    {
+        bibo.BücherUndExemplareAnzeigen();
     }
 
     private static void NachAutorSuchen()
