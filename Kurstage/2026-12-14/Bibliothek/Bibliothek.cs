@@ -1,31 +1,55 @@
+using Microsoft.EntityFrameworkCore;
+
 class Bibliothek
 {
+    Db db;
+
     public Bibliothek(Db db)
     {
+        this.db = db;
     }
 
     public void Ausleihen(Mitglied mitglied, Exemplar exemplar)
     {
-        throw new NotImplementedException();
+        exemplar.AusgeliehenVon = mitglied;
+        exemplar.AusgeliehenAm = DateTime.Now;
+
+        db.SaveChanges();
     }
 
     public Exemplar ExemplarSuchen(int id)
     {
-        throw new NotImplementedException();
+        return db.Exemplare.First(exemplar => exemplar.Id == id);
     }
 
     public Mitglied MitgliedSuchen(int id)
     {
-        throw new NotImplementedException();
+        return db.Mitglieder.First(mitglied => mitglied.Id == id);
     }
 
     public void MitgliederAnzeigen()
     {
-        throw new NotImplementedException();
+        foreach (var mitglied in db.Mitglieder)
+        {
+            Console.WriteLine($"{mitglied.Id}: {mitglied.Email}");
+        }
     }
 
     public void BücherUndExemplareAnzeigen()
     {
-        throw new NotImplementedException();
+        var bücher = db.Bücher
+            .Include(buch => buch.Exemplare)
+                .ThenInclude(exemplar => exemplar.AusgeliehenVon)
+            .ToList();
+        
+        foreach (var buch in bücher)
+        {
+            Console.WriteLine($"{buch.Titel}");
+
+            foreach (var exemplar in buch.Exemplare)
+            {
+                Console.WriteLine($"    {exemplar.Id}: {(exemplar.AusgeliehenVon != null ? exemplar.AusgeliehenVon.Email : "vefügbar")}");
+            }
+        }
     }
 }
