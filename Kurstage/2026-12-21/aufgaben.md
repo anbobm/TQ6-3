@@ -15,3 +15,7 @@ Möchtest du:
 ```
 
 und dann bei entsprechender Eingabe die genannten Aktionen durchgeführt werden. (Dazu musst du auch `Bibliothek.Zurückgeben(..)` implementieren.)
+
+# Aufgabe 3
+
+Erweitere das Menü so, dass der Benutzer neue Datensätze für die Entitäten anlegen kann (Bücher, Autoren, Exemplare, Mitglieder).
