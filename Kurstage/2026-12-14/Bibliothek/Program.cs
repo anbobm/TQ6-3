@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using System.Runtime.InteropServices;
+using Microsoft.EntityFrameworkCore;
 
 internal class Program
 {
@@ -15,6 +16,7 @@ internal class Program
         while(!beenden)
         {
             Console.WriteLine("Möchtest du:");
+            Console.WriteLine("    [H]inzufügen");
             Console.WriteLine("    [E]xemplare anzeigen");
             Console.WriteLine("    [A]usleihen");
             Console.WriteLine("    [Z]urückgeben");
@@ -36,12 +38,108 @@ internal class Program
                 case "z":
                     Zurückgeben();
                     break;
+                case "H":
+                case "h":
+                    Hinzufügen();
+                    break;
                 case "B":
                 case "b":
                     beenden = true;
                     break;
             }
         }
+    }
+
+    private static void Hinzufügen()
+    {
+        Console.WriteLine("Was willst du hinzufügen?");
+        Console.WriteLine("    [A]utor");
+        Console.WriteLine("    [B]uch");
+        Console.WriteLine("    [M]itglied");
+
+        var wunsch = Console.ReadLine();
+
+        switch (wunsch)
+        {
+            case "A":
+            case "a":
+                AutorHinzufügen();
+                break;
+            case "B":
+            case "b":
+                BuchHinzufügen();
+                break;
+            case "M":
+            case "m":
+                MitgliedHinzufügen();
+                break;
+        }
+    }
+
+    private static void MitgliedHinzufügen()
+    {
+        Console.WriteLine("Email?");
+        var email = Console.ReadLine();
+
+        bibo.MitgliedHinzufügen(email);
+    }
+
+    private static void BuchHinzufügen()
+    {
+        Console.WriteLine("Titel?");
+
+        var titel = Console.ReadLine();
+
+        var buch = new Buch
+        {
+            Titel = titel,
+            Autoren = new List<Autor>(),
+            Exemplare = new List<Exemplar>()
+        };
+
+        Console.WriteLine("Wie viele Exemplare?");
+
+        var exemplare = Convert.ToInt32(Console.ReadLine());
+
+        for (int i = 0; i < exemplare; i++)
+        {
+            buch.Exemplare.Add(new Exemplar());
+        }
+
+        bibo.AutorenAnzeigen();
+        var autoren = bibo.GetAutoren();
+
+        Console.WriteLine("Welche Autoren (Id) hinzufügen, Enter zum beenden:");
+
+        while(true)
+        {
+            var eingabe = Console.ReadLine();
+
+            if (eingabe == "")
+            {
+                break;
+            }
+
+            var autorId = Convert.ToInt32(eingabe);
+            var autor = autoren.First(autor => autor.Id == autorId);
+
+            buch.Autoren.Add(autor);
+        }
+
+        bibo.BuchHinzufügen(buch);
+    }
+
+    private static void AutorHinzufügen()
+    {
+        Console.WriteLine("Name?");
+        
+        var name = Console.ReadLine();
+
+        Console.WriteLine("Geburtsjahr?");
+
+        var geburtsjahr = Convert.ToInt32(Console.ReadLine());
+
+        bibo.AutorHinzufügen(name, geburtsjahr);
     }
 
     private static void Zurückgeben()

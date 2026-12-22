@@ -9,6 +9,18 @@ class Bibliothek
         this.db = db;
     }
 
+    public void AutorHinzufügen(string name, int geburtsjahr)
+    {
+        var autor = new Autor
+        {
+            Name = name,
+            Geburtsjahr = geburtsjahr
+        };
+
+        db.Autoren.Add(autor);
+        db.SaveChanges();
+    }
+
     public bool Ausleihen(Mitglied mitglied, Exemplar exemplar)
     {
         if (IstAusgeliehen(exemplar.Id))
@@ -83,5 +95,32 @@ class Bibliothek
                 Console.WriteLine($"    {exemplar.Id}: {(exemplar.AusgeliehenVon != null ? exemplar.AusgeliehenVon.Email : "vefügbar")}");
             }
         }
+    }
+
+    public List<Autor> GetAutoren()
+    {
+        return db.Autoren.ToList();
+    }
+
+    public void AutorenAnzeigen()
+    {
+        Console.WriteLine("Autoren:");
+
+        foreach (var autor in db.Autoren)
+        {
+            Console.WriteLine($"{autor.Id}: {autor.Name} ({autor.Geburtsjahr})");
+        }
+    }
+
+    public void BuchHinzufügen(Buch buch)
+    {
+        db.Bücher.Add(buch);
+        db.SaveChanges();
+    }
+
+    public void MitgliedHinzufügen(string email)
+    {
+        db.Mitglieder.Add(new Mitglied { Email = email });
+        db.SaveChanges();
     }
 }
